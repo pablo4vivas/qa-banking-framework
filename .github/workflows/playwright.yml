@@ -7,7 +7,7 @@ on:
     branches: [ master, main ]
 
 jobs:
-  test-e2e:
+  quality-gate:
     timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
@@ -25,7 +25,10 @@ jobs:
       - name: Instalar navegador Chromium para Playwright
         run: npx playwright install --with-deps chromium
 
-      - name: Ejecutar suite automatizada HU-101
+      - name: Ejecutar Auditoría de Integridad SQL (Ledger)
+        run: python3 -m unittest discover -s tests/db -v
+
+      - name: Ejecutar Suite Híbrida Playwright (API + E2E POM)
         run: npx playwright test
 
       - name: Guardar reporte HTML de evidencia
