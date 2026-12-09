@@ -1,0 +1,11 @@
+{
+  "destinoValido": "alias.sintetico.test",
+  "otpValido": "123456",
+  "otpInvalido": "000000",
+  "montos": {
+    "bajoMinimo": "99.99",
+    "minimoValido": "100",
+    "requiereOtp": "200001",
+    "sobreMaximo": "500001"
+  }
+}
